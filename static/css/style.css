@@ -1,0 +1,193 @@
+/* --- UNIVERSAL STYLES & SETUP --- */
+:root {
+    --primary-glow: #00ffc6;
+    --secondary-glow: #00a8ff;
+    --dark-bg: #0d0d1a;
+    --text-light: #d0d8e0;
+    --card-bg: rgba(20, 20, 40, 0.6);
+    --border-color: rgba(0, 255, 198, 0.3);
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-family: 'Share Tech Mono', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-image:
+        linear-gradient(var(--border-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+}
+
+
+/* --- HEADER & TITLE --- */
+.header {
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.glitch {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-light);
+    position: relative;
+    text-shadow: 0 0 5px var(--primary-glow), 0 0 10px var(--primary-glow);
+}
+
+.sub-header {
+    color: var(--secondary-glow);
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+
+/* --- CARD STYLING --- */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+}
+.card-title {
+    color: var(--primary-glow);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+
+/* --- UPLOADER STYLES --- */
+.file-drop-area {
+    border: 2px dashed var(--border-color);
+    padding: 40px 20px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.file-drop-area:hover {
+    background-color: rgba(0, 255, 198, 0.05);
+    border-color: var(--primary-glow);
+}
+.file-drop-area.file-selected {
+    border-style: solid;
+    border-color: var(--primary-glow);
+    background-color: rgba(0, 255, 198, 0.05);
+}
+.file-msg {
+    color: var(--text-light);
+    opacity: 0.7;
+    pointer-events: none; /* Prevents text from interfering with the input click */
+}
+.file-input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+
+/* --- BUTTON STYLES --- */
+.analyze-button {
+    background-color: transparent;
+    border: 2px solid var(--primary-glow);
+    color: var(--primary-glow);
+    padding: 12px 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.analyze-button:hover {
+    background-color: var(--primary-glow);
+    color: var(--dark-bg);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+
+/* --- RESULT CARD STYLES --- */
+.result-card {
+    overflow: hidden; /* Important for scanline animation */
+}
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    text-align: left;
+}
+.result-image img {
+    max-width: 100%;
+    border: 1px solid var(--border-color);
+}
+.result-label {
+    color: var(--secondary-glow);
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+}
+.result-value {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--text-light);
+    font-size: 2rem;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px var(--secondary-glow);
+}
+
+/* --- ANIMATIONS --- */
+.scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+    animation: scan 2s linear; /* Animation runs once for 2s */
+    opacity: 0.7;
+}
+
+@keyframes scan {
+    from { transform: translateY(0); }
+    to { transform: translateY(300px); } /* Adjust to be taller than the card */
+}
+
+/* This class makes the content invisible and then fades it in after a delay */
+.result-content-wrapper {
+    opacity: 0; /* Content is initially invisible */
+    animation: fadeIn 0.5s linear 2s forwards; /* Fades in after a 2s delay */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 600px) {
+    .glitch { font-size: 2rem; }
+    .result-grid { grid-template-columns: 1fr; }
+    .result-data { text-align: center; margin-top: 20px;}
+    .card-title { text-align: center; }
+}

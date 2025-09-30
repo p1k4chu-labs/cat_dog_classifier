@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Classifier | Feline vs Canine</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="glitch" data-text="FELINE vs CANINE">FELINE vs CANINE</h1>
+            <p class="sub-header">// NEURAL CLASSIFIER v1.9.8 //</p>
+        </div>
+
+        <div class="card uploader-card">
+            <h2 class="card-title">:: INGESTION PORT ::</h2>
+            <form id="upload-form" action="/predict" method="post" enctype="multipart/form-data">
+                <div class="file-drop-area">
+                    <span class="file-msg">DRAG & DROP SPECIMEN OR CLICK TO UPLOAD</span>
+                    <input class="file-input" type="file" name="file" accept="image/png, image/jpeg, image/jpg" required>
+                </div>
+                <button type="submit" class="analyze-button">ANALYZE</button>
+            </form>
+        </div>
+
+        {% if prediction %}
+        <div class="card result-card">
+            <div class="scanline"></div>
+            <div class="result-content-wrapper">
+                <h2 class="card-title">:: ANALYSIS REPORT ::</h2>
+                <div class="result-grid">
+                    <div class="result-image">
+                         <img src="{{ image_url }}" alt="Analyzed Specimen">
+                    </div>
+                    <div class="result-data">
+                        <p class="result-label">SPECIES DETECTED:</p>
+                        <p class="result-value" id="prediction-text">{{ prediction }}</p>
+                        <p class="result-label">CONFIDENCE:</p>
+                        <p class="result-value">{{ confidence }}%</p>
+                    </div>
+                </div>
+            </div> </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const fileInput = document.querySelector('.file-input');
+        const dropArea = document.querySelector('.file-drop-area');
+        const fileMsg = document.querySelector('.file-msg');
+
+        // Listen for changes on the file input
+        fileInput.addEventListener('change', function() {
+            // Check if a file was selected
+            if (fileInput.files.length > 0) {
+                // Get the file name and display it
+                const fileName = fileInput.files[0].name;
+                fileMsg.textContent = `FILE LOADED: ${fileName}`;
+                // Add a class to the drop area for styling
+                dropArea.classList.add('file-selected');
+            } else {
+                // Optional: handle case where user cancels file selection
+                fileMsg.textContent = 'DRAG & DROP SPECIMEN OR CLICK TO UPLOAD';
+                dropArea.classList.remove('file-selected');
+            }
+        });
+    </script>
+</body>
+</html>
